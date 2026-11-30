@@ -132,7 +132,7 @@ OpenPonk separates project/domain data, model-level UI abstraction, visual diagr
 | **`class-editor`** | Notation (Editor / Model) | `OpenPonk-ClassEditor`, `OpenPonk-ClassEditor-Plugins` | `openponk`, `uml-xmi`, `uml-bootstrap-generator`, `uml-profiles` | UML Class Diagram editor, profile application UI, and profile generator wizard |
 | **`borm-model`** | Notation (Editor / Model) | `OpenPonk-BormModel` | `openponk-model`, `synchronized-links` | BORM domain metamodel |
 | **`borm-editor`** | Notation (Editor / Model) | `OpenPonk-BormEditor`, `OpenPonk-BormSimulation` | `borm-model`, `simulation`, `openponk` | BORM diagram editor, BormLang DSL (`PetitParser`), token simulator |
-| **`BPMN`** | Notation (Editor / Model) | `OpenPonk-BPMN`, `OpenPonk-BPMN-XML`, `OpenPonk-BPMN-Validation`, `OpenPonk-BPMN-Simulation` | `openponk`, `openponk-model`, `simulation` | BPMN 2.0 editor, XML export, validation, and simulation |
+| **`BPMN`** | Notation (Editor / Model) | `OpenPonk-BPMN`, `OpenPonk-BPMN-XML`, `OpenPonk-BPMN-Validation`, `OpenPonk-BPMN-Simulation` | `openponk`, `openponk-model`, `simulation`, `validation` | BPMN 2.0 editor, XML export, validation, and simulation |
 | **`petrinets`** | Notation (Editor / Model) | `OpenPonk-PetriNets` | `openponk`, `simulation` | Place/Transition Petri nets editor and simulator |
 | **`fsm-editor`** | Notation (Editor / Model) | `OpenPonk-FSM` | `openponk`, `openponk-model` | Finite-State Machine editor, recognizer, and GraphML serializer (`Mustache`) |
 | **`markov-chains`** | Notation (Editor / Model) | `OpenPonk-MarkovChains` | `openponk`, `openponk-model` | Markov chains editor, simulator, and Zinc solver client (`Mustache`) |
@@ -145,7 +145,7 @@ OpenPonk separates project/domain data, model-level UI abstraction, visual diagr
 | **`ontouml-profile`** | UML & OntoUML | `OpenPonk-OntoUML-Profile`, `OpenPonk-OntoUML-Plugin` | `class-editor` | OntoUML stereotype profile and Class Editor UI plugin |
 | **`ontouml-modelquery`** | UML & OntoUML | `OpenPonk-OntoUML-ModelQuery` | `ontouml-profile` | Query utilities for inspecting/filtering OntoUML models |
 | **`ontouml-patterns`** | UML & OntoUML | `OpenPonk-OntoUML-Patterns` | `ontouml-profile` | OntoUML ontology design patterns catalog and wizards |
-| **`ontouml-verifications`** | UML & OntoUML | `OpenPonk-OntoUML-Verifications` | `ontouml-modelquery` | OntoUML verification rules and anti-pattern detectors |
+| **`ontouml-verifications`** | UML & OntoUML | `OpenPonk-OntoUML-Verifications` | `ontouml-modelquery`, `validation` | OntoUML verification rules and anti-pattern detectors |
 | **`openponk-ontouml-to-uml-transformation`** | UML & OntoUML | `OpenPonk-OntoUML-Transformations` | `ontouml-modelquery` | Model-to-model transformations from OntoUML to implementation UML |
 | **`synchronized-links`** | Shared Library | `OpenPonk-SynchronizedLinks` | *(none)* | Self-synchronizing bidirectional object references |
 | **`zoomer`** | Shared Library | `OpenPonk-Zoomer` | *(none)* | World and canvas zoom scaling widget |

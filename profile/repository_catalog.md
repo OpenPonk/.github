@@ -148,7 +148,7 @@ For global architectural rules, the five runtime component layers, instance mult
 
 #### 10. `BPMN`
 * **Purpose:** Editor, validator, simulator, and XML serializer for BPMN 2.0 diagrams.
-* **Baseline (`BaselineOfOpenPonkBPMN`):** External dependencies: None. Internal dependencies: `openponk` (`OpenPonk`), `openponk-model` (`OpenPonkModel`), `simulation` (`OpenPonkSimulation`).
+* **Baseline (`BaselineOfOpenPonkBPMN`):** External dependencies: None. Internal dependencies: `openponk` (`OpenPonk`), `openponk-model` (`OpenPonkModel`), `simulation` (`OpenPonkSimulation`), `validation` (`OpenPonkValidation`).
 * **Packages:**
   * **`OpenPonk-BPMN`** `(~115 classes, <5 ext)` & **`OpenPonk-BPMN-Tests`** `(~35 classes)`
     * **Tags:** `[Announcements, Commands, Controllers, DiagramElements, Examples, Factory, Icons, Manifest, Models, Plugin, ViewModels]`
@@ -158,10 +158,10 @@ For global architectural rules, the five runtime component layers, instance mult
     * **Tags:** `[Manifest, Writer]`
     * **Internal baseline requires:** `OpenPonk-BPMN`
     * **Role:** BPMN 2.0 XML export.
-  * **`OpenPonk-BPMN-Validation`** `(~55 classes, 0 ext)` & **`OpenPonk-BPMN-Validation-Tests`** `(~25 classes)`
-    * **Tags:** `[Controllers, Manifest, Messages, Results, Settings, UI, Validation-Classes]`
-    * **Internal baseline requires:** `OpenPonk-BPMN`
-    * **Role:** BPMN 2.0 structural/semantic validation rules and diagnostic UI.
+  * **`OpenPonk-BPMN-Validation`** `(~45 classes, 0 ext)` & **`OpenPonk-BPMN-Validation-Tests`** `(~25 classes)`
+    * **Tags:** `[Commands, Manifest, Rules, Settings, Validators]`
+    * **Internal baseline requires:** `OpenPonk-BPMN`, `OpenPonkValidation`
+    * **Role:** BPMN 2.0 structural/semantic validation rules, validator, settings, and workbench commands built on `validation`.
   * **`OpenPonk-BPMN-Simulation`** `(~25 classes, 0 ext)` & **`OpenPonk-BPMN-Simulation-Tests`** `(~15 classes)`
     * **Tags:** `[Manifest, Simulation]`
     * **Internal baseline requires:** `OpenPonk-BPMN`, `OpenPonkSimulation`
@@ -298,12 +298,12 @@ For global architectural rules, the five runtime component layers, instance mult
 
 #### 23. `ontouml-verifications`
 * **Purpose:** OntoUML model verification and ontological anti-pattern detection.
-* **Baseline (`BaselineOfOpenPonkOntoUMLVerifications`):** External dependencies: None. Internal dependencies: `ontouml-modelquery` (`OpenPonkOntoUMLModelQuery`).
+* **Baseline (`BaselineOfOpenPonkOntoUMLVerifications`):** External dependencies: None. Internal dependencies: `ontouml-modelquery` (`OpenPonkOntoUMLModelQuery`), `validation` (`OpenPonkValidation`).
 * **Packages:**
-  * **`OpenPonk-OntoUML-Verifications`** `(~55 classes, 0 ext)` & **`OpenPonk-OntoUML-Verifications-Tests`** `(~40 classes)`
-    * **Tags:** `[Antipattern-Classes, Commands, Controllers, DocumentationReferences, Manifest, Messages, Results, Settings, Traits, UI, Verification-Classes]`
-    * **Internal baseline requires:** `OpenPonkOntoUMLModelQuery`
-    * **Role:** OntoUML syntax/semantics verification rules, anti-pattern detectors, and diagnostic UI.
+  * **`OpenPonk-OntoUML-Verifications`** `(~40 classes, 0 ext)` & **`OpenPonk-OntoUML-Verifications-Tests`** `(~35 classes)`
+    * **Tags:** `[Antipattern-Rules, Commands, DocumentationReferences, Manifest, Rules, Traits, Validators, Verification-Rules]`
+    * **Internal baseline requires:** `OpenPonkOntoUMLModelQuery`, `OpenPonkValidation`
+    * **Role:** OntoUML syntax/semantics verification rules, anti-pattern detectors, validators, settings, and workbench commands built on `validation`.
 
 #### 24. `openponk-ontouml-to-uml-transformation`
 * **Purpose:** Model-to-model transformation from conceptual OntoUML models to implementation-level UML models.
