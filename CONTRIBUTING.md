@@ -7,6 +7,7 @@ Contributions to any repository in the `OpenPonk` organization are welcome.
 - **Supported Pharo version & installation:** See [openponk.org/#direct-installation](https://openponk.org/#direct-installation).
 - **Platform architecture:** Read [Core Runtime Architecture & Component Layers](https://github.com/OpenPonk/.github/blob/main/profile/architecture_core.md).
 - **Repository & package map:** Read [Complete Repository, Package & Dependency Catalog](https://github.com/OpenPonk/.github/blob/main/profile/repository_catalog.md).
+- **Hi-DPI icons & visual style guide:** Read [OpenPonk Hi-DPI Icon Pipeline & Style Guide](https://github.com/OpenPonk/openponk/blob/master/scripts/icons/README.md) before adding or modifying icons.
 - **Bug reports & feature requests:** Open an issue in the relevant notation repository, or in [`OpenPonk/openponk`](https://github.com/OpenPonk/openponk/issues) for core platform issues.
 
 ## Making Changes in Pharo
