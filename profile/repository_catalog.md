@@ -32,7 +32,7 @@ For global architectural rules, the five runtime component layers, instance mult
   * **`OpenPonk-Spec`** `(~170 classes, ~25 ext)` & **`OpenPonk-Spec-Tests`** `(~55 classes, 5 ext)`
     * **Tags:** `[Application, Commands, Commands-CanvasPresenter, Commands-ProjectTree, Commands-RoassalShape, Commands-Workbench, Dialogs, Export, Form, Layouting, Manifest, Palettes, Windows]`
     * **Internal baseline requires:** `Magritte`, `OpenPonkSynchronizedLinks`, `OpenPonkZoomer`, `OpenPonk-Morphic`, `OpenPonk-Core` (`OpenPonk-Spec-Tests` requires `OpenPonk-Spec`, `OpenPonk-Core-Tests`, and `OpenPonk-Morphic-Tests`)
-    * **Role:** Main Spec2 GUI (`OPWorkbench`, `OPEditor`, `OPCanvasPresenter`, Project Tree, tool palettes, `OPPropertiesForm` / `OPDynamicForm` declarative property forms and `OPPropertiesFormMagritteVisitor` Magritte alternative, dialogs). `OpenPonk-Spec-Tests` also hosts reusable abstract plugin test suites (`OPAbstractPluginExampleViewModelTest`, `OPAbstractPluginExampleLifecycleTest`, `OPAbstractPluginExampleRoundtripTest`, `OPExamplePersistenceTest`, `OPLegacyProjectLoadTest`, `OPLegacyProjectLoadTestGenerator`).
+    * **Role:** Main Spec2 GUI (`OPWorkbench`, `OPEditor`, `OPCanvasPresenter`, `OPDiagramWindowRegistry`, Project Tree, tool palettes, `OPPropertiesForm` / `OPDynamicForm` declarative property forms and `OPPropertiesFormMagritteVisitor` Magritte alternative, dialogs). `OpenPonk-Spec-Tests` also hosts reusable abstract plugin test suites (`OPAbstractPluginExampleViewModelTest`, `OPAbstractPluginExampleLifecycleTest`, `OPAbstractPluginExampleRoundtripTest`, `OPExamplePersistenceTest`, `OPLegacyProjectLoadTest`, `OPLegacyProjectLoadTestGenerator`).
   * **`OpenPonk-DevTools`** `(~15 classes, <5 ext)` & **`OpenPonk-DevTools-Tests`** `(2 classes)`
     * **Tags:** `[Export, Manifest, Releases, Watchdog]`
     * **Internal baseline requires:** `OpenPonk-Core`, `OpenPonk-Spec` (loaded via `dev-plugin` group; `OpenPonk-DevTools-Tests` requires `OpenPonk-DevTools` and `OpenPonk-Core-Tests`)
@@ -65,11 +65,11 @@ For global architectural rules, the five runtime component layers, instance mult
   * **`OpenPonk-ModelSimulation`** `(~20 classes, 0 ext)` & **`OpenPonk-ModelSimulation-Tests`** `(~20 classes)`
     * **Tags:** `[Events, Manifest, Simulators]`
     * **Internal baseline requires:** `OpenPonkModel`
-    * **Role:** GUI-independent model simulation framework (event queues, step simulators).
-  * **`OpenPonk-Simulation`** `(<10 classes, 0 ext)` & **`OpenPonk-Simulation-Tests`** `(<10 classes)`
+    * **Role:** GUI-independent model simulation framework (event queues, step simulators, and `OPSimulationPlaybackRunner` non-blocking background stepping).
+  * **`OpenPonk-Simulation`** `(~10 classes, 0 ext)` & **`OpenPonk-Simulation-Tests`** `(~10 classes)`
     * **Tags:** `[Manifest, Simulation]`
     * **Internal baseline requires:** `OpenPonk`, `OpenPonkModelSimulation`
-    * **Role:** Bridges model simulators with OpenPonk GUI and diagram controllers.
+    * **Role:** Bridges model simulators with OpenPonk GUI and diagram controllers (`OPSimulationGUI`, `OPSimulationSession`, `OPSimulationDiagramWatcher`, `OPSimulationRegistry`, `OPSimulationAnimator`, and `OPSimulationControlsGUI`).
 
 #### 5. `validation`
 * **Purpose:** Model validation framework, transient diagram highlighting, and Spec2 diagnostic UI for OpenPonk models and diagrams.
@@ -179,21 +179,21 @@ For global architectural rules, the five runtime component layers, instance mult
 
 #### 12. `fsm-editor`
 * **Purpose:** Finite-State Machine (FSM) diagram editor, simulator, and GraphML serializer.
-* **Baseline (`BaselineOfOpenPonkFsmEditor`):** External dependencies: `Mustache`. Internal dependencies: `openponk` (`OpenPonk`), `openponk-model` (`OpenPonkModel`).
+* **Baseline (`BaselineOfOpenPonkFsmEditor`):** External dependencies: `Mustache`. Internal dependencies: `openponk` (`OpenPonk`), `openponk-model` (`OpenPonkModel`), `simulation` (`OpenPonkSimulation`).
 * **Packages:**
   * **`OpenPonk-FSM`** `(~55 classes, 0 ext)` & **`OpenPonk-FSM-Tests`** `(~15 classes)`
-    * **Tags:** `[Controllers, DiagramElements, Examples, Icons, Manifest, Models, Plugin, Serialization, Simulations, ViewModels]`
-    * **Internal baseline requires:** `OpenPonk`, `OpenPonkModel`, `Mustache`
-    * **Role:** FSM metamodel, view models, diagram editor, state simulation, and GraphML serialization (`OPFsmGraphML`).
+    * **Tags:** `[Commands, Controllers, DiagramElements, Examples, Icons, Manifest, Models, Plugin, Serialization, Simulations, ViewModels]`
+    * **Internal baseline requires:** `OpenPonk`, `OpenPonkModel`, `OpenPonkSimulation`, `Mustache`
+    * **Role:** FSM metamodel, view models, diagram editor, state recognizer and simulator UI (reusing `OPSimulationRegistry`, `OPSimulationPlaybackRunner`, and `OPSimulationDiagramWatcher`), and GraphML serialization (`OPFsmGraphML`).
 
 #### 13. `markov-chains`
 * **Purpose:** Markov Chains diagram editor, simulator, and solver integration.
-* **Baseline (`BaselineOfOpenPonkMarkovChains`):** External dependencies: `Mustache`. Internal dependencies: `openponk` (`OpenPonk`), `openponk-model` (`OpenPonkModel`).
+* **Baseline (`BaselineOfOpenPonkMarkovChains`):** External dependencies: `Mustache`. Internal dependencies: `openponk` (`OpenPonk`), `openponk-model` (`OpenPonkModel`), `simulation` (`OpenPonkSimulation`).
 * **Packages:**
-  * **`OpenPonk-MarkovChains`** `(~50 classes, 0 ext)` & **`OpenPonk-MarkovChains-Tests`** `(<10 classes)`
+  * **`OpenPonk-MarkovChains`** `(~50 classes, 0 ext)` & **`OpenPonk-MarkovChains-Tests`** `(~15 classes)`
     * **Tags:** `[Commands, Controllers, DiagramElements, Examples, Icons, Manifest, Models, Plugin, Serialization, Simulations, ViewModels, Zinc]`
-    * **Internal baseline requires:** `OpenPonk`, `OpenPonkModel`, `Mustache`
-    * **Role:** Markov chain model, view models, visual editor, serialization, simulation, and Zinc HTTP client integration.
+    * **Internal baseline requires:** `OpenPonk`, `OpenPonkModel`, `OpenPonkSimulation`, `Mustache`
+    * **Role:** Markov chain model, view models, visual editor, serialization, random and predicted simulation UIs (reusing `OPSimulationRegistry`, `OPSimulationPlaybackRunner`, and `OPSimulationDiagramWatcher`), and Zinc HTTP server integration.
 
 #### 14. `ERD`
 * **Purpose:** Entity-Relationship Diagram (ERD) editor and SQL/DDL generator.
@@ -373,7 +373,7 @@ For global architectural rules, the five runtime component layers, instance mult
 * **Layer 1 — Core Infrastructure & Generic XMI Utilities:** `openponk` (`OpenPonk-Roassal` $\rightarrow$ `OpenPonk-Core`; `OpenPonk-Morphic` $\rightarrow$ `OpenPonk-Spec`; `OpenPonk-DevTools`), `xmi` (`OpenPonk-XMI` $\rightarrow$ `OpenPonk-XMI-Inspection`).
 * **Layer 2 — Optional Base Metamodel, Validation Framework, Git Integration & UML XMI:** `openponk-model` (statically references `OpenPonk-Core` via `ViewModels`), `validation` (`OpenPonk-ModelValidation` $\rightarrow$ `OpenPonk-Validation`), `openponk-git`, `uml-xmi`.
 * **Layer 3 — Domain Models, Simulation Framework, UML Profiles & Profile/Bootstrap Generator:** `borm-model`, `simulation` (`BaselineOfOpenPonkModelSimulation` $\rightarrow$ `BaselineOfOpenPonkSimulation`), `uml-profiles` (`OpenPonk-UML-Profiles` $\rightarrow$ `OpenPonk-ClockProfile`, `OpenPonk-IssuesProfile`), `uml-bootstrap-generator` (`OpenPonk-UML-ProfileGenerator`; `dev-plugin`: `OpenPonk-UML-Bootstrap` $\rightarrow$ `OpenPonk-UML-BootstrapGenerator`).
-* **Layer 4 — Notation Editors (Core Plugins):** `class-editor` (`plugin` group), general notation editors (`DEMO`, `fsm-editor`, `markov-chains`, `ERD`), and simulated/validated notation editors (`borm-editor`, `BPMN`, `petrinets`).
+* **Layer 4 — Notation Editors (Core Plugins):** `class-editor` (`plugin` group), general notation editors (`DEMO`, `ERD`), and simulated/validated notation editors (`borm-editor`, `BPMN`, `petrinets`, `fsm-editor`, `markov-chains`).
 * **Layer 5 — OntoUML Ecosystem & Class Editor Extensions:** `ontouml-profile` (`OpenPonk-OntoUML-Profile` $\rightarrow$ `OpenPonk-OntoUML-Plugin`) $\rightarrow$ `ontouml-modelquery`, `ontouml-patterns` $\rightarrow$ `ontouml-verifications`, `openponk-ontouml-to-uml-transformation`, and `class-editor` (`complete-plugin` group: `OpenPonk-ClassEditor-Plugins`).
 * **Layer 6 — All-in-One Distribution Assembly:** `plugins` (`BaselineOfOpenPonkPlugins`).
 

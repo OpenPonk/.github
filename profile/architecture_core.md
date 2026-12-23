@@ -134,8 +134,8 @@ OpenPonk separates project/domain data, model-level UI abstraction, visual diagr
 | **`borm-editor`** | Notation (Editor / Model) | `OpenPonk-BormEditor`, `OpenPonk-BormSimulation` | `borm-model`, `simulation`, `openponk` | BORM diagram editor, BormLang DSL (`PetitParser`), token simulator |
 | **`BPMN`** | Notation (Editor / Model) | `OpenPonk-BPMN`, `OpenPonk-BPMN-XML`, `OpenPonk-BPMN-Validation`, `OpenPonk-BPMN-Simulation` | `openponk`, `openponk-model`, `simulation`, `validation` | BPMN 2.0 editor, XML export, validation, and simulation |
 | **`petrinets`** | Notation (Editor / Model) | `OpenPonk-PetriNets` | `openponk`, `simulation` | Place/Transition Petri nets editor and simulator |
-| **`fsm-editor`** | Notation (Editor / Model) | `OpenPonk-FSM` | `openponk`, `openponk-model` | Finite-State Machine editor, recognizer, and GraphML serializer (`Mustache`) |
-| **`markov-chains`** | Notation (Editor / Model) | `OpenPonk-MarkovChains` | `openponk`, `openponk-model` | Markov chains editor, simulator, and Zinc solver client (`Mustache`) |
+| **`fsm-editor`** | Notation (Editor / Model) | `OpenPonk-FSM` | `openponk`, `openponk-model`, `simulation` | Finite-State Machine editor, recognizer, and GraphML serializer (`Mustache`) |
+| **`markov-chains`** | Notation (Editor / Model) | `OpenPonk-MarkovChains` | `openponk`, `openponk-model`, `simulation` | Markov chains editor, simulator, and Zinc solver client (`Mustache`) |
 | **`ERD`** | Notation (Editor / Model) | `OpenPonk-ERD` | `openponk`, `openponk-model` | Entity-Relationship Diagram editor and SQL/DDL generator (`Mustache`) |
 | **`DEMO`** | Notation (Editor / Model) | `OpenPonk-DEMO` | `openponk`, `openponk-model` | DEMO enterprise ontology notation plugin |
 | **`uml-metamodel`** | UML & OntoUML | `OpenPonk-UML-Meta`, `OpenPonk-UML-Metamodel` *(generated — locked)* | *(none)* | Meta-layer and generated OMG UML 2.5 metamodel |
